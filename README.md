@@ -38,7 +38,7 @@ Develop an uncertainty-aware distance metric for DBSCAN that can cluster stars e
 
 ---
 
-## Key Results
+## Key Results (10k Stars)
 
 | Method                  | Data Used            | ARI  | Runtime (10K stars)      |
 | ----------------------- | -------------------- | ---- | ------------------------ |
