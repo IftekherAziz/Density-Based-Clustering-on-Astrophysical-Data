@@ -119,9 +119,8 @@ Tesla T4 or better GPU
 ## Future Work
 
 - Test on real Gaia DR3 data
-- Optimize distance matrix computation (approximate methods)
+- Optimize distance matrix computation (If possible)
 - Adaptive eps selection based on local density
-- Integration with HDBSCAN uncertainty metric
 
 ---
 
