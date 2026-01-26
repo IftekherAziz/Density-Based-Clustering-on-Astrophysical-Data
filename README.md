@@ -38,16 +38,6 @@ Develop an uncertainty-aware distance metric for DBSCAN that can cluster stars e
 
 ---
 
-## Key Results (10k Stars)
-
-| Method                  | Data Used            | ARI  | Runtime (10K stars)      |
-| ----------------------- | -------------------- | ---- | ------------------------ |
-| DBSCAN (Euclidean, 6D)  | ~20% with full RV    | 0.99 | 0.01s (CPU)              |
-| HDBSCAN (Euclidean, 6D) | ~20% with full RV    | 0.96 | 0.04s (CPU)              |
-| **Uncertainty DBSCAN**  | **100% (all stars)** | 0.62 | 12.7s (CPU) / 4.0s (GPU) |
-
-**GPU Speedup**: 10-25x faster than CPU for distance computation
-
 ### Runtime Comparison (CPU vs GPU)
 
 | Dataset | CPU Total (s) | GPU Total (s) | Speedup |
@@ -56,6 +46,8 @@ Develop an uncertainty-aware distance metric for DBSCAN that can cluster stars e
 | 10,000  | 11.53         | 0.82          | 14.1x   |
 | 20,000  | 49.41         | 2.71          | 18.2x   |
 | 25,000  | 129.70        | 4.08          | 31.8x   |
+
+**GPU Speedup**: 10-25x faster than CPU for distance computation
 
 ---
 
