@@ -1,6 +1,6 @@
 # Density-Based Clustering on Astrophysical Data
 
-**Uncertainty-Aware DBSCAN for Stellar Clustering with Missing Radial Velocity Data**
+## Uncertainty-Aware DBSCAN for Stellar Clustering with Missing Radial Velocity Data
 
 ## Problem Statement
 
@@ -40,18 +40,18 @@ Develop an uncertainty-aware distance metric for DBSCAN that can cluster stars e
 
 ## Key Results
 
-| Method | Data Used | ARI | Runtime (10K stars) |
-|--------|-----------|-----|---------------------|
-| DBSCAN (Euclidean, 6D) | ~20% with full RV | 0.99 | 0.01s (CPU) |
-| HDBSCAN (Euclidean, 6D) | ~20% with full RV | 0.96 | 0.04s (CPU) |
-| **Uncertainty DBSCAN** | **100% (all stars)** | 0.62 | 12.7s (CPU) / 4.0s (GPU) |
+| Method                  | Data Used            | ARI  | Runtime (10K stars)      |
+| ----------------------- | -------------------- | ---- | ------------------------ |
+| DBSCAN (Euclidean, 6D)  | ~20% with full RV    | 0.99 | 0.01s (CPU)              |
+| HDBSCAN (Euclidean, 6D) | ~20% with full RV    | 0.96 | 0.04s (CPU)              |
+| **Uncertainty DBSCAN**  | **100% (all stars)** | 0.62 | 12.7s (CPU) / 4.0s (GPU) |
 
 **GPU Speedup**: 10-25x faster than CPU for distance computation
 
 ### Runtime Comparison (CPU vs GPU)
 
 | Dataset | CPU Total (s) | GPU Total (s) | Speedup |
-|---------|---------------|---------------|---------|
+| ------- | ------------- | ------------- | ------- |
 | 2,000   | 0.42          | 0.17          | 2.4x    |
 | 10,000  | 11.53         | 0.82          | 14.1x   |
 | 20,000  | 49.41         | 2.71          | 18.2x   |
@@ -83,17 +83,18 @@ Develop an uncertainty-aware distance metric for DBSCAN that can cluster stars e
 
 ## Project Structure
 
-| File | Description |
-|------|-------------|
-| `CPU_Uncertainity_DBSCAN.ipynb` | CPU implementation with Numba |
-| `uncertainity-dbscan-on-gpu.ipynb` | GPU implementation with RAPIDS cuML |
+| File                              | Description                          |
+| --------------------------------- | ------------------------------------ |
+| `CPU_Uncertainity_DBSCAN.ipynb`   | CPU implementation with Numba        |
+| `uncertainity-dbscan-on-gpu.ipynb`| GPU implementation with RAPIDS cuML  |
 
 ---
 
 ## Dependencies
 
-### CPU Version
-```
+### CPU Dependencies
+
+```txt
 numpy
 pandas
 matplotlib
@@ -102,8 +103,9 @@ numba
 hdbscan
 ```
 
-### GPU Version
-```
+### GPU Dependencies
+
+```txt
 cupy
 cuml
 cudf
@@ -115,7 +117,8 @@ Tesla T4 or better GPU
 
 ## Usage
 
-### CPU Version
+### CPU Example
+
 ```python
 from sklearn.cluster import DBSCAN
 
@@ -128,7 +131,8 @@ db = DBSCAN(eps=0.4, min_samples=10, metric='precomputed')
 labels = db.fit_predict(D)
 ```
 
-### GPU Version
+### GPU Example
+
 ```python
 import cupy as cp
 from cuml.cluster import DBSCAN as cuDBSCAN
