@@ -115,37 +115,6 @@ Tesla T4 or better GPU
 
 ---
 
-## Usage
-
-### CPU Example
-
-```python
-from sklearn.cluster import DBSCAN
-
-# Build uncertainty-aware distance matrix
-D = build_distance_matrix(positions, velocities, has_rv,
-                          sigma_r=3.0, sigma_t=0.8, sigma_r_missing=1e6)
-
-# Run DBSCAN with precomputed distances
-db = DBSCAN(eps=0.4, min_samples=10, metric='precomputed')
-labels = db.fit_predict(D)
-```
-
-### GPU Example
-
-```python
-import cupy as cp
-from cuml.cluster import DBSCAN as cuDBSCAN
-
-# Transfer to GPU and build distance matrix
-D_gpu = build_distance_matrix_gpu(positions_gpu, velocities_gpu, has_rv_gpu)
-
-# Run DBSCAN on GPU
-db = cuDBSCAN(eps=0.3, min_samples=10, metric='precomputed')
-labels = db.fit_predict(D_gpu)
-```
-
----
 
 ## Future Work
 
