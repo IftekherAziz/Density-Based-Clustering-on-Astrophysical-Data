@@ -6,7 +6,7 @@
 
 - Gaia satellite provides precise astrometric data for billions of stars
 - Full 6D phase-space clustering (position + velocity) requires radial velocity (RV)
-- **~80% of stars lack RV measurements** in Gaia data
+- **~98% of stars lack RV measurements** in Gaia data
 - Traditional DBSCAN discards these stars, losing valuable cluster members
 
 ## Research Objective
